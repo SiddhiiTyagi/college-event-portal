@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Utsav 2027 – Annual College Festival</title>
+<meta name="claude:search" content="A professional, softly coloured college festival website for Utsav 2027 in baby pink and light brown tones. Shows a hero with fest dates, announcements, filterable event listings, a validated registration form, a gallery and contact details.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fffaf7;--fg:#3f2f28;--muted:#7d6a60;--line:#ead9d0;--card:#fff;--panel:#f8e3e0;--sand:#f2e6da;--accent:#7a5b4c;--accent-fg:#fff;--foot:#4a3830;--foot-fg:#f3e7e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#231b18;--fg:#f3e7e1;--muted:#b9a79d;--line:#45362f;--card:#2c221e;--panel:#3a2a2a;--sand:#322720;--accent:#e2b4ae;--accent-fg:#2b1e1a;--foot:#1a1311;--foot-fg:#d9c8be}}
+:root[data-theme="dark"]{--bg:#231b18;--fg:#f3e7e1;--muted:#b9a79d;--line:#45362f;--card:#2c221e;--panel:#3a2a2a;--sand:#322720;--accent:#e2b4ae;--accent-fg:#2b1e1a;--foot:#1a1311;--foot-fg:#d9c8be}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "Segoe UI",system-ui,-apple-system,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.logo{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-size:1.35rem;letter-spacing:.5px}
+nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+nav a{color:var(--muted);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--fg)}
+#menuBtn{display:none;background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:5px 11px;font-size:17px}
+.heroBg{background:var(--panel)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center;padding:84px 24px}
+.eyebrow{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font-size:clamp(2.1rem,5.5vw,3.3rem);line-height:1.15;margin:0 0 16px}
+.lead{color:var(--muted);font-size:1.1rem;margin:0 0 28px;max-width:480px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);border:1px solid var(--accent);padding:11px 26px;border-radius:6px;font:500 15px "Segoe UI",system-ui,sans-serif;cursor:pointer;text-decoration:none;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--fg);margin-left:8px}
+.facts{display:flex;gap:32px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+.facts b{display:block;font-family:Georgia,serif;font-size:1.5rem;font-weight:600}
+.facts span{font-size:13px;color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px}
+.panel h3{margin:0 0 12px;font-size:1.15rem}
+.panel ul{margin:0;padding:0;list-style:none}
+.panel li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.panel li:last-child{border:0;padding-bottom:0}
+section.block{padding:80px 0}
+.head{margin-bottom:36px}
+h2{font-size:2rem;margin:0 0 8px}
+.head p{margin:0;color:var(--muted)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:6px 18px;border-radius:99px;cursor:pointer;font:14px "Segoe UI",system-ui,sans-serif}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;transition:box-shadow .2s}
+.card:hover{box-shadow:0 8px 24px rgba(90,60,45,.12)}
+.cat{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.cat i{width:8px;height:8px;border-radius:50%}
+.card h3{margin:10px 0 6px;font-size:1.25rem}
+.card p{margin:0 0 18px;color:var(--muted);font-size:14px}
+.card .btn{padding:7px 18px;font-size:14px}
+.sandBg{background:var(--sand)}
+.formWrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+form{display:grid;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:30px}
+label{font-size:14px;display:grid;gap:5px}
+input,select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);width:100%}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.err{color:#b4443c;font-size:13px;min-height:1em}
+#msg{display:none;padding:14px 18px;border-radius:8px;background:var(--panel);border-left:4px solid var(--accent);margin-top:18px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.gallery div{border-radius:10px;padding:18px 14px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;color:#3f2f28}
+.gallery svg{width:100%;height:110px}
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.contact h3{margin:0 0 6px;font-size:1.05rem}.contact p{margin:0;color:var(--muted);font-size:15px}
+footer{background:var(--foot);color:var(--foot-fg);text-align:center;padding:26px;font-size:14px}
+@media(max-width:760px){
+ .hero,.formWrap{grid-template-columns:1fr;gap:32px}
+ .hero{padding:56px 24px}.contact{grid-template-columns:1fr}
+ section.block{padding:56px 0}
+ #menuBtn{display:block}
+ nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
+ nav ul.open{display:flex}nav li a{display:block;padding:14px 24px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+ <span class="logo">Utsav 2027</span>
+ <button id="menuBtn" aria-label="Menu">☰</button>
+ <ul id="menu"><li><a href="#home">Home</a></li><li><a href="#events">Events</a></li><li><a href="#register">Register</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav></div></header>
+
+<div class="heroBg" id="home"><div class="wrap hero">
+ <div>
+  <p class="eyebrow">Annual College Festival</p>
+  <h1>Three days of music, technology and culture.</h1>
+  <p class="lead">Join students from across the campus for performances, competitions and workshops. Browse the events and register online.</p>
+  <a class="btn" href="#register">Register now</a><a class="btn ghost" href="#events">View events</a>
+  <div class="facts">
+   <div><b>14–16 Mar</b><span>2027</span></div>
+   <div><b id="days">–</b><span>days to go</span></div>
+   <div><b id="total">–</b><span>events</span></div>
+  </div>
+ </div>
+ <aside class="panel"><h3>Announcements</h3><ul id="news"></ul></aside>
+</div></div>
+
+<section class="block wrap" id="events">
+ <div class="head"><h2>Events</h2><p>Filter by category and register in one click.</p></div>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="list"></div>
+</section>
+
+<div class="sandBg"><section class="block wrap" id="register">
+ <div class="formWrap">
+  <div class="head"><h2>Event registration</h2><p>Fill in your details and choose an event. You will see a confirmation on screen.</p><p id="msg" role="status"></p></div>
+  <form id="form" novalidate>
+   <label>Full name<input id="name"><span class="err"></span></label>
+   <label>College email<input id="email" type="email"><span class="err"></span></label>
+   <label>Phone number<input id="phone" inputmode="numeric" placeholder="10 digits"><span class="err"></span></label>
+   <label>Event<select id="event"></select><span class="err"></span></label>
+   <button class="btn" type="submit">Submit registration</button>
+  </form>
+ </div>
+</section></div>
+
+<section class="block wrap" id="gallery">
+ <div class="head"><h2>Gallery</h2><p>Moments from last year's festival.</p></div>
+ <div class="gallery" id="gal"></div>
+</section>
+
+<div class="heroBg"><section class="block wrap" id="contact">
+ <div class="head"><h2>Contact</h2></div>
+ <div class="contact">
+  <div><h3>Organising committee</h3><p>Utsav 2027<br>Student Activity Centre</p></div>
+  <div><h3>Email</h3><p>events@college.example</p></div>
+  <div><h3>Phone</h3><p>+91 00000 00000</p></div>
+ </div>
+</section></div>
+<footer>© 2027 Utsav · College Festival Committee</footer>
+
+<script>
+const dot={Music:"#c98f8f",Tech:"#a99480",Cultural:"#d4a6a0"};
+const events=[
+ {n:"Battle of Bands",c:"Music",d:"14 Mar, 5 PM",v:"Open Air Stage"},
+ {n:"Hackathon 24h",c:"Tech",d:"14 Mar, 9 AM",v:"CS Lab"},
+ {n:"Classical Dance",c:"Cultural",d:"15 Mar, 11 AM",v:"Auditorium"},
+ {n:"Robo Race",c:"Tech",d:"15 Mar, 2 PM",v:"Ground A"},
+ {n:"Open Mic Night",c:"Music",d:"15 Mar, 7 PM",v:"Amphitheatre"},
+ {n:"Street Play",c:"Cultural",d:"16 Mar, 10 AM",v:"Main Lawn"}
+];
+const news=["Registrations close on 10 March","Guest lecture by an industry speaker on Day 2","Free campus shuttle every 15 minutes","Carry your college ID at the gate"];
+const $=s=>document.querySelector(s);
+
+news.forEach(t=>{const li=document.createElement("li");li.textContent=t;$("#news").appendChild(li)});
+$("#total").textContent=events.length;
+$("#days").textContent=Math.max(0,Math.ceil((new Date("2027-03-14T09:00:00")-new Date())/864e5));
+
+let cur="All";
+["All",...new Set(events.map(e=>e.c))].forEach(c=>{
+ const b=document.createElement("button");b.className="chip"+(c===cur?" on":"");b.textContent=c;
+ b.onclick=()=>{cur=c;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.textContent===c));render()};
+ $("#filters").appendChild(b);
+});
+function render(){
+ const l=$("#list");l.innerHTML="";
+ events.filter(e=>cur==="All"||e.c===cur).forEach(e=>{
+  const d=document.createElement("div");d.className="card";
+  d.innerHTML='<div class="cat"><i></i><span></span></div><h3></h3><p></p>';
+  d.querySelector("i").style.background=dot[e.c];
+  d.querySelector(".cat span").textContent=e.c;
+  d.querySelector("h3").textContent=e.n;
+  d.querySelector("p").textContent=e.d+" · "+e.v;
+  const b=document.createElement("button");b.className="btn";b.textContent="Register";
+  b.onclick=()=>{$("#event").value=e.n;location.hash="register"};
+  d.appendChild(b);l.appendChild(d);
+ });
+}
+render();
+events.forEach(e=>{const o=document.createElement("option");o.value=o.textContent=e.n;$("#event").appendChild(o)});
+
+const S='fill="none" stroke="#7a5b4c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const art={
+ stage:'<path d="M44 6 L30 38 M76 6 L90 38"/><circle cx="60" cy="24" r="6"/><path d="M60 30 V52"/><rect x="14" y="52" width="92" height="12" rx="2"/>',
+ laptop:'<rect x="25" y="12" width="70" height="44" rx="4"/><path d="M12 66 H108"/><path d="M50 27 L40 34 L50 41 M70 27 L80 34 L70 41"/>',
+ dance:'<circle cx="60" cy="14" r="7"/><path d="M60 21 V46 M60 28 L40 16 M60 28 L82 38 M60 46 L46 68 M60 46 L76 66"/>',
+ robot:'<rect x="34" y="24" width="52" height="36" rx="6"/><circle cx="49" cy="39" r="4"/><circle cx="71" cy="39" r="4"/><path d="M50 51 H70 M60 24 V12 M54 12 H66"/>',
+ mic:'<rect x="48" y="6" width="24" height="38" rx="12"/><path d="M38 34 A22 22 0 0 0 82 34 M60 56 V70 M46 70 H74"/>',
+ trophy:'<path d="M42 10 H78 V32 a18 18 0 0 1 -36 0 Z"/><path d="M42 16 H30 a8 8 0 0 0 12 16 M78 16 H90 a8 8 0 0 1 -12 16"/><path d="M60 50 V62 M46 70 H74"/>'
+};
+[["Main stage","#f3d5d2","stage"],["Hack night","#e6d3c3","laptop"],["Dance finals","#f8e3e0","dance"],["Robo race","#d9c0ad","robot"],["Open mic","#efd9d3","mic"],["Prize day","#e9dccf","trophy"]].forEach(([n,c,k])=>{
+ const g=document.createElement("div");g.style.background=c;
+ g.innerHTML='<svg viewBox="0 0 120 80" '+S+' aria-hidden="true">'+art[k]+'</svg><span></span>';
+ g.querySelector("span").textContent=n;$("#gal").appendChild(g);
+});
+
+const rules={
+ name:v=>v.trim().length>=2||"Please enter your name",
+ email:v=>/^\S+@\S+\.\S+$/.test(v)||"Enter a valid email address",
+ phone:v=>/^\d{10}$/.test(v)||"Enter a 10-digit phone number",
+ event:v=>!!v||"Please choose an event"
+};
+$("#form").addEventListener("submit",ev=>{
+ ev.preventDefault();let ok=true;
+ for(const id in rules){
+  const el=$("#"+id),r=rules[id](el.value);
+  el.parentElement.querySelector(".err").textContent=r===true?"":r;
+  if(r!==true)ok=false;
+ }
+ if(!ok)return;
+ const m=$("#msg");m.style.display="block";
+ m.textContent="Thank you, "+$("#name").value.trim()+". You are registered for "+$("#event").value+".";
+ ev.target.reset();
+});
+$("#menuBtn").onclick=()=>$("#menu").classList.toggle("open");
+document.querySelectorAll("#menu a").forEach(a=>a.onclick=()=>$("#menu").classList.remove("open"));
+</script>
+</body>
+</html>
